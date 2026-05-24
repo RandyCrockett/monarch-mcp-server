@@ -1,3 +1,23 @@
+> # ⚠️ Bridge fork — RandyCrockett/monarch-mcp-server
+>
+> **This is a temporary, single-purpose fork of [robcerda/monarch-mcp-server](https://github.com/robcerda/monarch-mcp-server).** It exists to unblock the May 2026 Monarch API cookie-auth change while community fixes sit unmerged upstream.
+>
+> - **Pinned upstream commit:** `051ba7aad6b44be28d7960e7a7bc8c58d1c814bc` (upstream `main` HEAD on 2026-05-12, "Merge PR #55 from craigpress/fix/networth-tool-bugs").
+> - **What's patched:** the three commits of upstream **PR #61** (`sakhalsa/readonly-hardening`), cherry-picked in order: `c970fb1` (read-only default + hard-disabled login mutations), `cb89e39` (docs), `c1718d5` (May 2026 cookie auth).
+> - **PR #61 supersedes upstream PR #59.** PR #59's cookie-auth work is contained verbatim in PR #61's third commit. We deliberately did **not** apply PR #59 — applying both would force an add-add conflict on `cookie_auth.py` for no benefit.
+> - **What is NOT changed vs PR #61:** nothing. The branch is a clean cherry-pick of those three commits onto the pinned upstream main commit; no local edits beyond this README banner.
+> - **Retirement criterion (delete this fork when ANY of these is true):**
+>   1. Upstream merges PR #61 (whole, exact, no rewrite).
+>   2. Upstream ships its own May-2026 cookie-auth fix and matches PR #61's read-only-default posture.
+>   3. The pinned consumer (`groups/fcfo/container.json` in `nanoclaw-v2`) migrates off Monarch entirely.
+>
+>   Check upstream every 2 weeks.
+> - **Installed by:** NanoClaw FCFO agent via `uv tool install --python 3.13 git+https://github.com/RandyCrockett/monarch-mcp-server@<sha>`.
+>
+> Everything below this banner is upstream content from PR #61. Open issues/PRs against [robcerda/monarch-mcp-server](https://github.com/robcerda/monarch-mcp-server), not this fork.
+
+---
+
 [![MseeP.ai Security Assessment Badge](https://mseep.net/pr/robcerda-monarch-mcp-server-badge.png)](https://mseep.ai/app/robcerda-monarch-mcp-server)
 
 # Monarch Money MCP Server
